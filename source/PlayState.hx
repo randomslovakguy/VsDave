@@ -96,7 +96,7 @@ class PlayState extends MusicBeatState
 
 	var focusOnDadGlobal:Bool = true;
 
-	var funnyFloatyBoys:Array<String> = ['dave-angey', 'bambi-3d', 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
+	var funnyFloatyBoys:Array<String> = ['dave-angey', 'dave-decimate', 'bambi-3d', 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
 
 	var storyDifficultyText:String = "";
 	var iconRPC:String = "";
@@ -104,6 +104,10 @@ class PlayState extends MusicBeatState
 	var detailsPausedText:String = "";
 
 	var boyfriendOldIcon:String = 'bf-old';
+
+	var placeholder:Bool = false;
+
+	var placeholderText:FlxText;
 
 	private var vocals:FlxSound;
 
@@ -400,6 +404,8 @@ class PlayState extends MusicBeatState
 		screenshader.waveSpeed = 1;
 		screenshader.shader.uTime.value[0] = new flixel.math.FlxRandom().float(-100000, 100000);
 
+		
+
 		var charoffsetx:Float = 0;
 		var charoffsety:Float = 0;
 		if (formoverride == "bf-pixel"
@@ -428,8 +434,17 @@ class PlayState extends MusicBeatState
 		dad = new Character(100, 100, SONG.player2);
 		switch (SONG.song.toLowerCase())
 		{
+			/*case 'decimated':
+				if (placeholder) {
+					dadmirror = new Character(100, 100, "bambi-3d-annoyed");
+					dadmirror.y += 0;
+					dadmirror.x += 150;
+
+					dadmirror.visible = true;
+				}*/
 			default:
 				dadmirror = new Character(100, 100, "dave-angey");
+				
 			
 		}
 		
@@ -494,11 +509,11 @@ class PlayState extends MusicBeatState
 				dad.x += 100;
 		}
 
-
 		dadmirror.y += 0;
-		dadmirror.x += 150;
+		dadmirror.x -= 150;
 
 		dadmirror.visible = false;
+		
 
 		if (formoverride == "none" || formoverride == "bf")
 		{
@@ -571,6 +586,10 @@ class PlayState extends MusicBeatState
 		add(dadmirror);
 		add(boyfriend);
 
+		//if (placeholder && SONG.song.toLowerCase() == 'decimated') {
+
+		//}
+
 		if(SONG.song.toLowerCase() == "unfairness" || SONG.song.toLowerCase() == "enough")
 		{
 			health = 2;
@@ -633,6 +652,12 @@ class PlayState extends MusicBeatState
 		healthBar.createFilledBar(0xFFFF0000, 0xFF66FF33);
 		add(healthBar);
 
+		placeholderText = new FlxText(healthBarBG.x, healthBarBG.y - 50, 0, 'PLACEHOLDER', 32, false);
+		placeholderText.setFormat(Paths.font('comic.ttf'), 32, 0xFFFFFFFF, CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		placeholderText.cameras = [camHUD];
+		placeholderText.visible = false;
+		add(placeholderText);
+
 		var credits:String;
 		switch (SONG.song.toLowerCase())
 		{
@@ -660,6 +685,8 @@ class PlayState extends MusicBeatState
 				credits = 'Oh fuck. (Original song by PureMops!)';
 			case 'gerjuanimo':
 				credits = 'Original Song made by Magical!';
+			case 'oppression':
+				credits = 'Chart made by RhythmShadow!';
 			default:
 				credits = '';
 		}
@@ -800,7 +827,7 @@ class PlayState extends MusicBeatState
 				sprites.add(gate);
 				add(gate);
 	
-				var stageFront:FlxSprite = new FlxSprite(-225, -125).loadGraphic(Paths.image('dave/grass'));
+				var stageFront:FlxSprite = new FlxSprite(-325, -125).loadGraphic(Paths.image('dave/grass'));
 				stageFront.setGraphicSize(Std.int(stageFront.width * 1.2));
 				stageFront.updateHitbox();
 				stageFront.antialiasing = true;
@@ -808,6 +835,15 @@ class PlayState extends MusicBeatState
 				
 				sprites.add(stageFront);
 				add(stageFront);
+
+				var mrPoop:FlxSprite = new FlxSprite(1125, 150).loadGraphic(Paths.image('dave/poop'));
+				mrPoop.setGraphicSize(Std.int(mrPoop.width * 2));
+				mrPoop.updateHitbox();
+				mrPoop.antialiasing = true;
+				mrPoop.active = false;
+				
+				/*sprites.add(mrPoop);
+				add(mrPoop);*/
 
 				UsingNewCam = true;
 				if (SONG.song.toLowerCase() == 'insanity')
@@ -1607,6 +1643,16 @@ class PlayState extends MusicBeatState
 			}
 		}
 
+		/*if (SONG.song.toLowerCase() == 'decimated' || SONG.song.toLowerCase() == 'velocity' || SONG.song.toLowerCase() == 'opposition-remake')
+		{
+			placeholder = true;
+		}
+		
+		if (placeholder)
+		{
+			placeholderText.visible = true;
+		}*/
+
 		//welcome to 3d sinning avenue
 		if(funnyFloatyBoys.contains(dad.curCharacter.toLowerCase()) && canFloat)
 		{
@@ -1879,10 +1925,17 @@ class PlayState extends MusicBeatState
 					screenshader.Enabled = false;
 					FlxG.switchState(new PlayState());
 					return;
-				case 'unfairness':
+				case 'oppression':
 					shakeCam = false;
 					screenshader.Enabled = false;
 					FlxG.switchState(new YouCheatedSomeoneIsComing());
+				case 'unfairness':
+					PlayState.SONG = Song.loadFromJson("oppression", "oppression"); // you dun fucked up again
+					FlxG.save.data.oppressionFound = true;
+					shakeCam = false;
+					screenshader.Enabled = false;
+					FlxG.switchState(new PlayState());
+					return;
 				default:
 					shakeCam = false;
 					screenshader.Enabled = false;
@@ -2329,6 +2382,8 @@ class PlayState extends MusicBeatState
 			{
 				case 'dave-angey' | 'dave-annoyed-3d' | 'dave-3d-standing-bruh-what':
 					camFollow.y = dad.getMidpoint().y;
+				case 'dave-decimate':
+					camFollow.setPosition(dad.getMidpoint().x + 50, dad.getMidpoint().y - 200);
 			}
 
 			if (SONG.song.toLowerCase() == 'tutorial')
@@ -2343,7 +2398,7 @@ class PlayState extends MusicBeatState
 
 			switch(boyfriend.curCharacter)
 			{
-				case 'dave-angey' | 'dave-annoyed-3d' | 'dave-3d-standing-bruh-what':
+				case 'dave-angey' | 'dave-decimate' | 'dave-annoyed-3d' | 'dave-3d-standing-bruh-what':
 					camFollow.y = boyfriend.getMidpoint().y;
 				case 'bambi-3d' | 'bambi-unfair' | 'bambi-3d-piss':
 					camFollow.y = boyfriend.getMidpoint().y - 350;

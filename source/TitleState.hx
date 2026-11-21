@@ -41,6 +41,8 @@ class TitleState extends MusicBeatState
 
 	var curWacky:Array<String> = [];
 
+	//var mod:Array<String> = ['dnb', 'high'];
+
 	var wackyImage:FlxSprite;
 
 	var fun:Int;

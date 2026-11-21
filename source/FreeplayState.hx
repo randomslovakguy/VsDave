@@ -41,7 +41,7 @@ class FreeplayState extends MusicBeatState
 
 	private var CurrentSongIcon:FlxSprite;
 
-	private var AllPossibleSongs:Array<String> = ["Dave", "Joke", "Extra", 'Base'];
+	private var AllPossibleSongs:Array<String> = ["Dave", "Joke", "Extra", 'Base', 'Didy-Sus'];
 
 	private var CurrentPack:Int = 0;
 
@@ -112,6 +112,8 @@ class FreeplayState extends MusicBeatState
 					addWeek(['Enough'], 2, ['bambi-3d-piss']);
 				if(FlxG.save.data.unfairnessFound)
 					addWeek(['Unfairness', 'Secret'], 2, ['bambi-unfair', 'bambi-stupid']);
+				if (FlxG.save.data.oppressionFound)
+					addWeek(['Oppression'], 2, ['bambi-3d']);
 			case 'extra':
 				addWeek(['Propellant'], 1, ['dave-angey']);
 				addWeek(['Mealie'], 2, ['bambi-loser']);
@@ -120,8 +122,14 @@ class FreeplayState extends MusicBeatState
 				addWeek(['Furiosity', 'Old-House', 'Old-Insanity'], 1, ['dave-angey', 'dave-old', 'dave-old']);
 				addWeek(['Old-Blocked', 'Old-Corn-Theft', 'Old-Maze', 'Beta-Maze'], 2, ['bambi-farmer-beta', 'bambi-farmer-beta', 'bambi-farmer-beta', 'bambi-farmer-beta']);
 				addWeek(['Old-Splitathon'], 3, ['the-duo']);
-				addWeek(['Disruption', 'Disposition'], 2, ['bambi-3d']);
+				addWeek(['Disposition'], 2, ['bambi-3d']);
+				addWeek(['Opposition-Remake'], 2, ['bambi-3d']);
+				addWeek(['Decimated', 'Velocity'], 5, ['dave-angey']);
+				
+			case 'didy-sus':
+				addWeek(['Disruption'], 2, ['bambi-3d']);
 				addWeek(['Aug'], 4, ['dave-angey']);
+				addWeek(['FNF-VS-LazelMaybe'], 4, ['dave']);
 		}
 	}
 

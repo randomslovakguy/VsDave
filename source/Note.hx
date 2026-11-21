@@ -46,7 +46,7 @@ class Note extends FlxSprite
 
 	private var InPlayState:Bool = false;
 
-	private var CharactersWith3D:Array<String> = ["dave-angey", "bambi-3d", 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
+	private var CharactersWith3D:Array<String> = ["dave-angey", "dave-decimate", "bambi-3d", 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
 
 	public var rating:String = "shit";
 

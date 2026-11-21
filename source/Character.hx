@@ -239,6 +239,27 @@ class Character extends FlxSprite
 		
 				playAnim('idle');
 
+			case 'dave-decimate':
+				// DAVE SHITE ANIMATION LOADING CODE
+				tex = Paths.getSparrowAtlas('dave/decimate');
+				frames = tex;
+				animation.addByPrefix('idle', 'idle', 24, false);
+				animation.addByPrefix('singUP', 'up', 24, false);
+				animation.addByPrefix('singRIGHT', 'right', 24, false);
+				animation.addByPrefix('singDOWN', 'down', 24, false);
+				animation.addByPrefix('singLEFT', 'left', 24, false);
+		
+				addOffset('idle');
+				addOffset("singUP");
+				addOffset("singRIGHT");
+				addOffset("singLEFT");
+				addOffset("singDOWN");
+				setGraphicSize(Std.int((width * furiosityScale) * 1.6),Std.int((height * furiosityScale) * 1.6));
+				updateHitbox();
+				antialiasing = false;
+		
+				playAnim('idle');
+
 			case 'bambi-3d':
 				// BAMBI SHITE ANIMATION LOADING CODE
 				tex = Paths.getSparrowAtlas('dave/bambi_angryboy');

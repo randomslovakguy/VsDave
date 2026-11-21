@@ -12,6 +12,7 @@ class HealthIcon extends FlxSprite
 
 	public var noAaChars:Array<String> = [
 		'dave-angey',
+		'dave-decimate',
 		'dave-annoyed-3d',
 		'bambi-3d',
 		'senpai',
@@ -37,6 +38,7 @@ class HealthIcon extends FlxSprite
 		animation.add('dave', [8, 9], 0, false, isPlayer);
 		animation.add('dave-annoyed', [8, 9], 0, false, isPlayer);
 		animation.add('dave-angey', [10, 11], 0, false, isPlayer);
+		animation.add('dave-decimate', [10, 11], 0, false, isPlayer);
 		animation.add('dave-splitathon', [8, 9], 0, false, isPlayer);
 		animation.add('dave-3d-standing-bruh-what', [28, 29], 0, false, isPlayer);
 		animation.add('dave-annoyed-3d', [38, 39], 0, false, isPlayer);
