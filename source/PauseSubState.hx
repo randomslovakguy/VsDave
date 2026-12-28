@@ -21,6 +21,8 @@ class PauseSubState extends MusicBeatSubstate
 	var curSelected:Int = 0;
 
 	var pauseMusic:FlxSound;
+
+	var practiceModeTxt:FlxText;
 	
 
 	public function new(x:Float, y:Float)
@@ -52,11 +54,12 @@ class PauseSubState extends MusicBeatSubstate
 		levelDifficulty.updateHitbox();
 		add(levelDifficulty);
 
-		var practiceModeTxt:FlxText = new FlxText(20, 15 + (32 * 2), 0, "", 32);
+		practiceModeTxt = new FlxText(20, 15 + (32 * 2), 0, "", 32);
 		practiceModeTxt.text += 'PRACTICE MODE ON';
 		practiceModeTxt.scrollFactor.set();
 		practiceModeTxt.setFormat(Paths.font("vcr.ttf"), 32);
 		practiceModeTxt.updateHitbox();
+		practiceModeTxt.visible = PlayState.practiceMode;
 	    add(practiceModeTxt);
 
 		levelDifficulty.alpha = 0;
@@ -107,6 +110,18 @@ class PauseSubState extends MusicBeatSubstate
 		{
 			changeSelection(1);
 		}
+
+		practiceModeTxt.visible = PlayState.practiceMode;
+
+		/*if (PlayState.practiceMode) {
+			if (practiceModeTxt.y != (15 + (32 * 2)) - 5) {
+				FlxTween.tween(practiceModeTxt, {alpha: 1, y: practiceModeTxt.y + 5}, 0.4, {ease: FlxEase.quartInOut/*, startDelay: 0.7, type: ONESHOT});
+			}
+		}
+		else
+		{
+			practiceModeTxt.y = 15 + (32 * 2);
+		}*/
 
 		if (accepted)
 		{

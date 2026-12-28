@@ -105,7 +105,8 @@ class FreeplayState extends MusicBeatState
 				addWeek(['Blocked','Corn-Theft','Maze',], 2, ['bambi']);
 				addWeek(['Splitathon'], 3,['the-duo']);
 			case 'joke':
-				addWeek(['Supernovae', 'Glitch', 'Vs-Dave-Thanksgiving'], 2, ['bambi-stupid']);
+				addWeek(['Supernovae', 'Glitch', 'Vs-Dave-Thanksgiving', 'Vs-Dave-New-Years-2026'], 2, ['bambi-stupid']);
+				
 				if (FlxG.save.data.cheatingFound)
 					addWeek(['Cheating'], 2, ['bambi-3d']);
 				if (FlxG.save.data.enoughFound)
@@ -123,8 +124,10 @@ class FreeplayState extends MusicBeatState
 				addWeek(['Old-Blocked', 'Old-Corn-Theft', 'Old-Maze', 'Beta-Maze'], 2, ['bambi-farmer-beta', 'bambi-farmer-beta', 'bambi-farmer-beta', 'bambi-farmer-beta']);
 				addWeek(['Old-Splitathon'], 3, ['the-duo']);
 				addWeek(['Disposition'], 2, ['bambi-3d']);
-				addWeek(['Opposition-Remake'], 2, ['bambi-3d']);
+				addWeek(['Opposition-Remake', 'Dank-Cheating'], 2, ['bambi-3d']);
 				addWeek(['Decimated', 'Velocity'], 5, ['dave-angey']);
+				addWeek(['poop'], 2, ['bambi']);
+				
 				
 			case 'didy-sus':
 				addWeek(['Disruption'], 2, ['bambi-3d']);
@@ -341,7 +344,14 @@ class FreeplayState extends MusicBeatState
 		switch (songs[curSelected].week)
 		{
 			case 3:
-				diffText.text = 'FINALE' + " - " + stupidBitch.toUpperCase();
+				switch (curDifficulty)
+				{
+					case 1:
+						diffText.text = 'FINALE' + " - " + stupidBitch.toUpperCase();
+					case 4:
+						diffText.text = "BABOMB CHART" + " - " + stupidBitch.toUpperCase();
+				}
+				//diffText.text = 'FINALE' + " - " + stupidBitch.toUpperCase();
 			default:
 				switch (curDifficulty)
 				{
@@ -376,7 +386,13 @@ class FreeplayState extends MusicBeatState
 
 		if (songs[curSelected].week == 3)
 		{
-			curDifficulty = 1;
+			if (songs[curSelected].songName.toLowerCase() == 'half-n-half') {
+				curDifficulty = 4;
+			}
+			else {
+				curDifficulty = 1;
+			}
+			
 		}
 
 		curChar = Highscore.getChar(songs[curSelected].songName, curDifficulty);

@@ -96,7 +96,7 @@ class PlayState extends MusicBeatState
 
 	var focusOnDadGlobal:Bool = true;
 
-	var funnyFloatyBoys:Array<String> = ['dave-angey', 'dave-decimate', 'bambi-3d', 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
+	var funnyFloatyBoys:Array<String> = ['baldi', 'dave-angey', 'dave-decimate', 'bambi-3d', 'dave-annoyed-3d', 'dave-3d-standing-bruh-what', 'bambi-unfair', 'bambi-3d-piss', 'bambi-3d-annoyed'];
 
 	var storyDifficultyText:String = "";
 	var iconRPC:String = "";
@@ -165,6 +165,7 @@ class PlayState extends MusicBeatState
 	public var TwentySixKey:Bool = false;
 
 	public static var amogus:Int = 0;
+	var plannedBpm:Float = 100;
 
 	private var iconP1:HealthIcon;
 	private var iconP2:HealthIcon;
@@ -370,7 +371,7 @@ class PlayState extends MusicBeatState
 					stageCheck = 'green-void';
 				case 'unfairness':
 					stageCheck = 'glitchy-void';
-				case 'bonus-song' | 'glitch' | 'old-blocked':
+				case 'bonus-song' | 'glitch' | 'old-blocked' | 'vs-dave-new-years-2026':
 					stageCheck = 'house-night';
 				case 'secret' | 'vs-dave-thanksgiving':
 					stageCheck = 'house-sunset';
@@ -507,6 +508,9 @@ class PlayState extends MusicBeatState
 			case 'bambi-angey':
 				dad.y += 450;
 				dad.x += 100;
+			case 'baldi':
+				dad.y += 200;
+				dad.x += 90;
 		}
 
 		dadmirror.y += 0;
@@ -658,6 +662,8 @@ class PlayState extends MusicBeatState
 		placeholderText.visible = false;
 		add(placeholderText);
 
+		
+
 		var credits:String;
 		switch (SONG.song.toLowerCase())
 		{
@@ -711,7 +717,7 @@ class PlayState extends MusicBeatState
 		var kadeEngineWatermark = new FlxText(4, textYPos, 0,
 		SONG.song
 		+ " "
-		+ (!curSong.toLowerCase().endsWith('splitathon') ? (storyDifficulty == 3 ? "Legacy" : storyDifficulty == 2 ? "Hard" : storyDifficulty == 1 ? "Normal" : "Easy") : "Finale")
+		+ (!curSong.toLowerCase().endsWith('splitathon') ? (storyDifficulty == 4 ? "Babomb Chart" : storyDifficulty == 3 ? "Legacy" : storyDifficulty == 2 ? "Hard" : storyDifficulty == 1 ? "Normal" : "Easy") : "Finale")
 		+ " - " + engineName + "Engine (KE 1.2)", 16);
 		kadeEngineWatermark.setFormat(Paths.font("comic.ttf"), 16, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		kadeEngineWatermark.scrollFactor.set();
@@ -1643,6 +1649,17 @@ class PlayState extends MusicBeatState
 			}
 		}
 
+		if (dad.curCharacter.toLowerCase().contains('dave') && FlxG.save.data.purple == true) {
+			dad.color = 0xff883eff;
+		}
+
+		if (SONG.song.toLowerCase() == 'poop') {
+			dad.y -= (Math.sin(elapsedtime * 0.4) * 0.56);
+			dad.x += (Math.sin(elapsedtime * 3) * 3);
+			dad.angle += (Math.sin(elapsedtime * 2) * 1);
+			practiceMode = true;
+		}
+
 		/*if (SONG.song.toLowerCase() == 'decimated' || SONG.song.toLowerCase() == 'velocity' || SONG.song.toLowerCase() == 'opposition-remake')
 		{
 			placeholder = true;
@@ -1656,7 +1673,12 @@ class PlayState extends MusicBeatState
 		//welcome to 3d sinning avenue
 		if(funnyFloatyBoys.contains(dad.curCharacter.toLowerCase()) && canFloat)
 		{
-			dad.y += (Math.sin(elapsedtime) * 0.6);
+			switch (dad.curCharacter.toLowerCase()) {
+				case 'baldi':
+					dad.x += (Math.sin(elapsedtime * 2.15) * 0.3);
+				default:
+					dad.y += (Math.sin(elapsedtime) * 0.6);
+			}		
 		}
 		if(funnyFloatyBoys.contains(boyfriend.curCharacter.toLowerCase()) && canFloat)
 		{
@@ -1678,11 +1700,29 @@ class PlayState extends MusicBeatState
 			{
 				spr.x += Math.sin(elapsedtime) * ((spr.ID % 2) == 0 ? 1 : -1);
 				spr.x -= Math.sin(elapsedtime) * 1.5;
+				if (SONG.song.toLowerCase() == 'enough') {
+					spr.angle += 15;
+				}
 			});
 			dadStrums.forEach(function(spr:FlxSprite)
 			{
 				spr.x -= Math.sin(elapsedtime) * ((spr.ID % 2) == 0 ? 1 : -1);
 				spr.x += Math.sin(elapsedtime) * 1.5;
+				if (SONG.song.toLowerCase() == 'enough') {
+					spr.angle += 15;
+				}
+			});
+		}
+
+		if (SONG.song.toLowerCase() == 'vs-dave-new-years-2026') {
+			playerStrums.forEach(function(m:FlxSprite){
+				m.angle += 4.25;
+				if (m.ID % (2 + 1) == 0) {
+					m.x += Math.sin(elapsedtime * 20) * 50.5;
+				}
+				else {
+					m.x -= Math.sin(elapsedtime * 25) * 20.5;
+				}
 			});
 		}
 
@@ -1692,10 +1732,12 @@ class PlayState extends MusicBeatState
 
 			dadStrums.forEach(function(strum:FlxSprite) {
     			strum.x += Math.sin(elapsedtime * speed) * multiplier;
+				strum.y = 300;
 			});
 
 			playerStrums.forEach(function(strum:FlxSprite) {
 			    strum.x -= Math.sin(elapsedtime * speed) * multiplier;
+				strum.y = 300;
 			});
 		}
 
@@ -1960,8 +2002,7 @@ class PlayState extends MusicBeatState
 		iconP1.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01) - iconOffset);
 		iconP2.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01)) - (iconP2.width - iconOffset);
 
-		if (health > 2)
-			health = 2;
+		health = FlxMath.bound(health, 0, 2);
 
 		if (healthBar.percent < 20)
 			iconP1.animation.curAnim.curFrame = 1;
@@ -2678,6 +2719,9 @@ class PlayState extends MusicBeatState
 
 		if (storyDifficulty == 3)
 			difficulty = '-hard';
+
+		if (storyDifficulty == 4)
+			difficulty = '-babomb';
 
 		trace(PlayState.storyPlaylist[0].toLowerCase() + difficulty);
 
@@ -3533,6 +3577,14 @@ class PlayState extends MusicBeatState
 						remove(dad);
 						dad = new Character(position.x, position.y, 'bambi-unfair', false);
 						add(dad);
+				}
+			case 'super-novae':
+				switch (curBeat) {
+					case 128:
+						FlxTween.num(280, 320, 4, {ease: FlxEase.linear}, function(hey:Float){
+							plannedBpm = hey;
+							Conductor.changeBPM(plannedBpm);
+						});
 				}
 			case 'disposition':
 				switch (curBeat)

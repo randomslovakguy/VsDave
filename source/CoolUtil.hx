@@ -6,14 +6,16 @@ using StringTools;
 
 class CoolUtil
 {
-	public static var difficultyArray:Array<String> = ['EASY', "NORMAL", "HARD","LEGACY"];
+	public static var difficultyArray:Array<String> = ['EASY', "NORMAL", "HARD","LEGACY","BABOMB-CHART"];
 
 	public static function difficultyString():String
 	{
 		switch (PlayState.storyWeek)
 		{
 			case 3:
-				return 'FINALE';
+				//return 'FINALE';
+				//if (PlayState.SONG.song.toLowerCase() == '')
+				return difficultyArray[PlayState.storyDifficulty];
 			default:
 				return difficultyArray[PlayState.storyDifficulty];
 		}

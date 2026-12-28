@@ -15,6 +15,8 @@ class HealthIcon extends FlxSprite
 		'dave-decimate',
 		'dave-annoyed-3d',
 		'bambi-3d',
+		'bambi-dank',
+		'baldi',
 		'senpai',
 		'senpai-angry',
 		'spirit',
@@ -54,6 +56,8 @@ class HealthIcon extends FlxSprite
 
 		animation.add('bambi-stupid', [18, 19], 0, false, isPlayer);
 		animation.add('bambi-3d', [20, 21], 0, false, isPlayer);
+		animation.add('bambi-dank', [20, 21], 0, false, isPlayer);
+		animation.add('baldi', [20, 21], 0, false, isPlayer);
 		animation.add('bambi-3d-annoyed', [20, 21], 0, false, isPlayer);
 		animation.add('bambi-3d-piss', [42, 43], 0, false, isPlayer);
 		animation.add('bambi-unfair', [40, 41], 0, false, isPlayer);

@@ -239,6 +239,28 @@ class Character extends FlxSprite
 		
 				playAnim('idle');
 
+			case 'baldi':
+				// DAVE SHITE ANIMATION LOADING CODE
+				tex = Paths.getSparrowAtlas('dave/baldiFarmer');
+				frames = tex;
+				animation.addByPrefix('idle', 'baldiFarmer idle', 24, false);
+				animation.addByPrefix('singUP', 'baldiFarmer up', 24, false);
+				animation.addByPrefix('singRIGHT', 'baldiFarmer right', 24, false);
+				animation.addByPrefix('singDOWN', 'baldiFarmer down', 24, false);
+				animation.addByPrefix('singLEFT', 'baldiFarmer left', 24, false);
+		
+				addOffset('idle');
+				addOffset("singUP", 173, -10);
+				addOffset("singRIGHT", 173, -10);
+				addOffset("singLEFT", 173, -10);
+				addOffset("singDOWN", 173, -10);
+				setGraphicSize(Std.int(width * furiosityScale * 2.1),Std.int(height * furiosityScale * 2.1));
+				updateHitbox();
+				antialiasing = false;
+		
+				playAnim('idle');
+
+
 			case 'dave-decimate':
 				// DAVE SHITE ANIMATION LOADING CODE
 				tex = Paths.getSparrowAtlas('dave/decimate');
@@ -263,6 +285,28 @@ class Character extends FlxSprite
 			case 'bambi-3d':
 				// BAMBI SHITE ANIMATION LOADING CODE
 				tex = Paths.getSparrowAtlas('dave/bambi_angryboy');
+				frames = tex;
+				animation.addByPrefix('idle', 'DaveAngry idle dance', 24, false);
+				animation.addByPrefix('singUP', 'DaveAngry Sing Note UP', 24, false);
+				animation.addByPrefix('singRIGHT', 'DaveAngry Sing Note RIGHT', 24, false);
+				animation.addByPrefix('singDOWN', 'DaveAngry Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'DaveAngry Sing Note LEFT', 24, false);
+		
+				addOffset('idle');
+				addOffset("singUP", 20, -10);
+				addOffset("singRIGHT", 80, -20);
+				addOffset("singLEFT", 0, -10);
+				addOffset("singDOWN", 0, 10);
+				globaloffset[0] = 150;
+				globaloffset[1] = 450; //this is the y
+				setGraphicSize(Std.int(width / furiosityScale));
+				updateHitbox();
+				antialiasing = false;
+		
+				playAnim('idle');
+			case 'bambi-dank':
+				// BAMBI SHITE ANIMATION LOADING CODE
+				tex = Paths.getSparrowAtlas('dave/dankBoi');
 				frames = tex;
 				animation.addByPrefix('idle', 'DaveAngry idle dance', 24, false);
 				animation.addByPrefix('singUP', 'DaveAngry Sing Note UP', 24, false);
