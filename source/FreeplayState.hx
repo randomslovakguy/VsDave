@@ -117,7 +117,7 @@ class FreeplayState extends MusicBeatState
 					addWeek(['Oppression'], 2, ['bambi-3d']);
 			case 'extra':
 				addWeek(['Propellant'], 1, ['dave-angey']);
-				addWeek(['Mealie'], 2, ['bambi-loser']);
+				addWeek(['Mealie', 'Maze-2', 'Handstand'], 2, ['bambi-loser', 'bambi', 'bambi']);
 				addWeek(['Half-N-Half'], 3, ['the-duo']);
 				addWeek(['Threedimensional', 'Second-Tristan-Song'], 5, ['tristan']);
 				addWeek(['Furiosity', 'Old-House', 'Old-Insanity'], 1, ['dave-angey', 'dave-old', 'dave-old']);
@@ -309,7 +309,12 @@ class FreeplayState extends MusicBeatState
 			PlayState.storyDifficulty = curDifficulty;
 
 			PlayState.storyWeek = songs[curSelected].week;
-			LoadingState.loadAndSwitchState(new CharacterSelectState());
+			if (PlayState.SONG.song.toLowerCase() == 'handstand') {
+				LoadingState.loadAndSwitchState(new PlayState());
+			}
+			else {
+				LoadingState.loadAndSwitchState(new CharacterSelectState());
+			}
 		}
 	}
 

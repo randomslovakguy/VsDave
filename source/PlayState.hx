@@ -687,12 +687,16 @@ class PlayState extends MusicBeatState
 				credits = 'Screw you!';
 			case 'vs-dave-thanksgiving':
 				credits = 'What the hell!';
+			case 'vs-dave-new-years-2026':
+				credits = 'What the yes!';
 			case 'enough':
 				credits = 'Oh fuck. (Original song by PureMops!)';
 			case 'gerjuanimo':
 				credits = 'Original Song made by Magical!';
 			case 'oppression':
 				credits = 'Chart made by RhythmShadow!';
+			case 'poop' | 'dank-cheating':
+				credits = 'Practice mode automatically turned on for this song cuz u cant beat it without practice mode';
 			default:
 				credits = '';
 		}
@@ -1659,6 +1663,9 @@ class PlayState extends MusicBeatState
 			dad.angle += (Math.sin(elapsedtime * 2) * 1);
 			practiceMode = true;
 		}
+		if (SONG.song.toLowerCase() == 'dank-cheating') {
+			practiceMode = true;
+		}
 
 		/*if (SONG.song.toLowerCase() == 'decimated' || SONG.song.toLowerCase() == 'velocity' || SONG.song.toLowerCase() == 'opposition-remake')
 		{
@@ -1808,6 +1815,22 @@ class PlayState extends MusicBeatState
 			}
 		}
 			
+		if (SONG.song.toLowerCase() == 'handstand') {
+			dad.visible = false;
+			gf.visible = false;
+			health = 2;
+			healthBar.visible = false;
+			healthBarBG.visible = false;
+			iconP1.visible = false;
+			iconP2.visible = false;
+			dadStrums.forEach(function(h:FlxSprite){
+				h.visible = false;
+			});
+			playerStrums.forEach(function(h:FlxSprite){
+				h.x = 400 + (110 * h.ID);
+			});
+		}
+
 		FlxG.camera.setFilters([new ShaderFilter(screenshader.shader)]); // this is very stupid but doesn't effect memory all that much so
 		if (shakeCam && eyesoreson)
 		{
@@ -3585,6 +3608,11 @@ class PlayState extends MusicBeatState
 							plannedBpm = hey;
 							Conductor.changeBPM(plannedBpm);
 						});
+				}
+			case 'handstand':
+				switch (curBeat) {
+					case 8:
+						FlxTween.tween(boyfriend, {"scale.y": -1}, 2.35, {ease: FlxEase.linear});
 				}
 			case 'disposition':
 				switch (curBeat)

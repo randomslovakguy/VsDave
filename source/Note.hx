@@ -203,7 +203,7 @@ class Note extends FlxSprite
 		
 		switch (PlayState.SONG.song.toLowerCase())
 		{
-			case 'cheating' | 'unfairness' | 'enough' | 'disposition' | 'propellant' | 'vs-dave-new-years-2026':
+			case 'cheating' | 'unfairness' | 'enough' | 'disposition' | 'propellant' | 'vs-dave-new-years-2026' | 'handstand':
 				if (Type.getClassName(Type.getClass(FlxG.state)).contains("PlayState"))
 				{
 					var state:PlayState = cast(FlxG.state,PlayState);
@@ -313,7 +313,7 @@ class Note extends FlxSprite
 		if (MyStrum != null)
 		{
 			x = MyStrum.x + (isSustainNote ? width : 0);
-			y += MyStrum.y + (isSustainNote ? width : 0);
+			//y += MyStrum.y + (isSustainNote ? width : 0);
 			angle = MyStrum.angle/* + (isSustainNote ? width : 0)*/;
 		}
 		else
